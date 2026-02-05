@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sanjana | UGC Creator</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Georgia,serif;
+  background:#f7efe6;
+  color:#3b2b2b;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+/* HERO */
+.hero{
+  display:flex;
+  gap:30px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.profile-wrapper{width:340px;} /* ONLY ADDITION */
+.profile-pic{
+  width:320px;                 /* DOUBLE SIZE */
+  height:320px;                /* DOUBLE SIZE */
+  border-radius:50%;
+  background:#ddd;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.profile-pic img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+}
+.profile-placeholder{
+  font-size:14px;
+  color:#555;
+  text-align:center;
+}
+.hero h1{font-size:48px;margin:0;}
+.hero p{font-size:18px;line-height:1.6;}
+.hero a{
+  color:#7a2e2e;
+  font-weight:bold;
+  text-decoration:none;
+  border-bottom:1px solid #7a2e2e;
+}
+
+/* SECTIONS */
+.section{margin-top:90px;}
+.section-title{
+  background:#7a2e2e;
+  color:#fff;
+  padding:22px;
+  text-align:center;
+  font-size:32px;
+  letter-spacing:1px;
+  margin-bottom:60px;
+}
+
+/* BRANDS */
+.brand-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  column-gap:50px;
+  row-gap:22px;
+  justify-items:center;
+}
+.brand-box{
+  width:160px;
+  height:160px;
+  border:2px dashed #bfa9a9;
+  border-radius:50%;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.brand-box img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  display:none;
+}
+.brand-box span{
+  font-size:13px;
+  color:#777;
+  text-align:center;
+}
+
+/* PHONE GRID */
+.phone-grid{
+  display:flex;
+  justify-content:center;
+}
+#phones{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+}
+
+/* PHONE FRAME */
+.phone{
+  width:180px;
+  height:360px;
+  background:#000;
+  border-radius:26px;
+  padding:10px;
+  position:relative;
+}
+.phone::before{
+  content:"";
+  position:absolute;
+  top:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:60px;
+  height:10px;
+  background:#111;
+  border-radius:0 0 10px 10px;
+}
+.screen{
+  width:100%;
+  height:100%;
+  background:#111;
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.screen img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+}
+.screen span{
+  color:#aaa;
+  font-size:12px;
+  text-align:center;
+}
+.caption{
+  text-align:center;
+  margin-top:10px;
+  font-size:13px;
+}
+.caption a{
+  color:#7a2e2e;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+/* INFO BOXES */
+.box{
+  background:#fff;
+  padding:30px;
+  border-radius:15px;
+}
+.flex{
+  display:flex;
+  gap:40px;
+  flex-wrap:wrap;
+}
+ul{padding-left:20px;}
+.framework{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  text-align:center;
+}
+.framework div{width:180px;}
+
+/* CTA */
+.cta{
+  background:#7a2e2e;
+  color:#fff;
+  padding:40px;
+  text-align:center;
+  border-radius:15px;
+}
+.cta a{
+  color:#fff;
+  font-size:20px;
+  text-decoration:none;
+  border-bottom:2px solid #fff;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:80px;
+  padding:40px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#7a2e2e,#9b4a4a);
+  color:#fff;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="profile-wrapper">
+    <div class="profile-pic" onclick="profileInput.click()">
+      <img id="profileImg">
+      <div class="profile-placeholder" id="profileText">
+        Click to upload<br>profile photo
+      </div>
+    </div>
+  </div>
+  <div>
+    <h1>SANJANA</h1>
+    <p><strong>UGC Creator | Beauty • Fashion • Lifestyle</strong></p>
+    <p>
+      <a href="mailto:sanjanaramaiah07@gmail.com">sanjanaramaiah07@gmail.com</a><br>
+      <a href="https://www.instagram.com/_sanjanaverse/" target="_blank">@_sanjanaverse</a>
+    </p>
+  </div>
+</div>
+
+<input type="file" id="profileInput" accept="image/*" hidden>
+
+<!-- TRUSTED BY BRANDS -->
+<div class="section">
+  <div class="section-title">TRUSTED BY BRANDS</div>
+  <div class="brand-grid">
+    <div class="brand-box" onclick="uploadBrand(0)"><img id="brand0"><span>Upload</span></div>
+    <div class="brand-box" onclick="uploadBrand(1)"><img id="brand1"><span>Upload</span></div>
+    <div class="brand-box" onclick="uploadBrand(2)"><img id="brand2"><span>Upload</span></div>
+    <div class="brand-box" onclick="uploadBrand(3)"><img id="brand3"><span>Upload</span></div>
+    <div class="brand-box" onclick="uploadBrand(4)"><img id="brand4"><span>Upload</span></div>
+    <div class="brand-box" onclick="uploadBrand(5)"><img id="brand5"><span>Upload</span></div>
+    <div class="brand-box" onclick="uploadBrand(6)"><img id="brand6"><span>Upload</span></div>
+  </div>
+</div>
+
+<input type="file" id="brandInput" accept="image/*" hidden>
+
+<!-- UGC VIDEOS -->
+<div class="section">
+  <div class="section-title">MY UGC VIDEOS FOR BRANDS</div>
+  <div class="phone-grid">
+    <div id="phones"></div>
+  </div>
+</div>
+
+<input type="file" id="thumbInput" accept="image/*" hidden>
+
+<!-- STRATEGY -->
+<div class="section box">
+  <h2>Video Style & Production</h2>
+  <div class="flex">
+    <div>
+      <h3>My videos COME with</h3>
+      <ul>
+        <li>Authentic on-camera presence</li>
+        <li>Strong hooks & storytelling</li>
+        <li>High-quality editing</li>
+        <li>2 free revisions</li>
+      </ul>
+    </div>
+    <div>
+      <h3>My videos DON’T come with</h3>
+      <ul>
+        <li>Salesy scripts</li>
+        <li>Low-effort content</li>
+        <li>Poor lighting or audio</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FRAMEWORK -->
+<div class="section box">
+  <h2>My Strategic UGC Framework</h2>
+  <div class="framework">
+    <div><strong>Hook</strong><br>Stops the scroll</div>
+    <div><strong>Problem</strong><br>Relatable pain</div>
+    <div><strong>Solution</strong><br>Your product</div>
+    <div><strong>Benefit</strong><br>Clear value</div>
+    <div><strong>CTA</strong><br>Action driven</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="section cta">
+  <h2>Let’s Get Started</h2>
+  <p>Book a 15-minute strategy call</p>
+  <a href="tel:+918618739967">Book a call</a>
+</div>
+
+<div class="footer">
+  © Sanjana | UGC Creator
+</div>
+
+</div>
+
+<script>
+profileInput.onchange=e=>{
+  profileImg.src=URL.createObjectURL(e.target.files[0]);
+  profileImg.style.display="block";
+  profileText.style.display="none";
+};
+
+function uploadBrand(i){
+  brandInput.onchange=e=>{
+    const img=document.getElementById("brand"+i);
+    img.src=URL.createObjectURL(e.target.files[0]);
+    img.style.display="block";
+    img.nextSibling.style.display="none";
+  };
+  brandInput.click();
+}
+
+const reels=[
+  "https://www.instagram.com/reel/DUGWzrNEp9J/",
+  "https://www.instagram.com/reel/DT-VgRXEdKx/",
+  "https://www.instagram.com/reel/DTw-b30kaNJ/",
+  "https://www.instagram.com/reel/DTxX8l4kW8r/",
+  "https://www.instagram.com/reel/DTpeWPXkUVs/",
+  "https://www.instagram.com/reel/DThezNZkYa3/",
+  "https://www.instagram.com/reel/DTIlY_Ikt4Q/",
+  "https://www.instagram.com/reel/DUVDSKMkS4_/"
+];
+
+const phones=document.getElementById("phones");
+reels.forEach((url,i)=>{
+  phones.innerHTML+=`
+  <div>
+    <div class="phone">
+      <div class="screen" onclick="handleThumb(${i},'${url}')">
+        <img id="thumb${i}">
+        <span id="text${i}">Click to upload<br>thumbnail</span>
+      </div>
+    </div>
+    <div class="caption"><a href="${url}" target="_blank">UGC Video</a></div>
+  </div>`;
+});
+
+function handleThumb(i,url){
+  const img=document.getElementById("thumb"+i);
+  if(img.style.display==="block"){
+    window.open(url,"_blank");
+  }else{
+    thumbInput.onchange=e=>{
+      img.src=URL.createObjectURL(e.target.files[0]);
+      img.style.display="block";
+      document.getElementById("text"+i).style.display="none";
+    };
+    thumbInput.click();
+  }
+}
+</script>
+
+</body>
+</html>
